@@ -14,7 +14,7 @@ public abstract class Product {
         if ( CommonArgsChecks.isInvalidStringArg(name) ) {
             throw new IllegalArgumentException( "Invalid name entered!! Name must not be blank nor null" );
         }
-        
+
         this.id = id.trim();
         this.name = name.trim();
         setBasePrice(basePrice);
