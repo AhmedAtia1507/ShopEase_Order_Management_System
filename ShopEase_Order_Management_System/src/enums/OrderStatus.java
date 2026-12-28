@@ -20,6 +20,10 @@ public enum OrderStatus {
     }
 
     public boolean canMoveTo(OrderStatus status) {
+        if ( status == null ) {
+            return false;
+        }
+
         switch (this) {
             case OrderStatus.PENDING -> {
                 return ( status.equals(OrderStatus.PAID) || status.equals(OrderStatus.CANCELLED) );
