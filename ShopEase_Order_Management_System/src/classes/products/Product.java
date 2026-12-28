@@ -4,16 +4,19 @@ import classes.utils.CommonArgsChecks;
 
 public abstract class Product {
     private final String id;
-    private String name;
+    private final String name;
     private double basePrice;
 
     public Product(String id, String name, double basePrice) {
         if ( CommonArgsChecks.isInvalidStringArg(id) ) {
             throw new IllegalArgumentException( "Invalid ID entered!! ID must not be blank nor null" );
         }
+        if ( CommonArgsChecks.isInvalidStringArg(name) ) {
+            throw new IllegalArgumentException( "Invalid name entered!! Name must not be blank nor null" );
+        }
+        
         this.id = id.trim();
-
-        setName(name);
+        this.name = name.trim();
         setBasePrice(basePrice);
     }
 
@@ -40,13 +43,6 @@ public abstract class Product {
 
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        if ( CommonArgsChecks.isInvalidStringArg(name) ) {
-            throw new IllegalArgumentException( "Invalid name entered!! Name must not be blank nor null" );
-        }
-        this.name = name.trim();
     }
 
     // Returns the total price for buying quantity units of this product
