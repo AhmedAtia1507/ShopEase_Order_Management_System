@@ -1,7 +1,7 @@
 package classes.paymentMethods;
 
 // Describes what each payment method must be able to do
-public interface PaymentInterface {
+public interface PaymentMethod {
     // Returns a short display name for the payment method
     String getName();
     // Returns the fee this method charges for paying an order of the given total.

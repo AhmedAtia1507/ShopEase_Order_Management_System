@@ -3,7 +3,7 @@ package classes.paymentMethods;
 import classes.utils.CommonArgsChecks;
 
 // A simulated mobile wallet linked to a phone number
-public class WalletPayment implements PaymentInterface {
+public class WalletPayment implements PaymentMethod {
     private static final int PHONE_NUMBER_DIGITS_NUM = 11;
     private static final String PHONE_NUMBER_START_DIGITS = "01";
 

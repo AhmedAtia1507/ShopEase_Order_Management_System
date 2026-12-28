@@ -1,7 +1,7 @@
 package classes.paymentMethods;
 
 // The customer pays the courier in cash when the order arrives
-public class CashOnDelivery implements PaymentInterface {
+public class CashOnDelivery implements PaymentMethod {
     private static final double CASH_ON_DELIVERY_FEE = 25.0;
     private static final double CASH_ON_DELIVERY_MAX_AMOUNT = 5000.0;
 

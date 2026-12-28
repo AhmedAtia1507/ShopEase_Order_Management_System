@@ -3,7 +3,7 @@ package classes.paymentMethods;
 import classes.utils.CommonArgsChecks;
 
 // Simulated Debit or Credit card
-public class CardPayment implements PaymentInterface {
+public class CardPayment implements PaymentMethod {
     private static final int CARD_NUMBER_LENGTH = 16;
     private static final double CARD_FEE_PERCENT = 2.0;
 
