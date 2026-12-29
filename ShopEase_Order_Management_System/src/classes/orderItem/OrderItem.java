@@ -16,7 +16,7 @@ public class OrderItem {
             throw new IllegalArgumentException( "Invalid product entered for this order item!! Product must not be null" );
         }
         if ( quantity < MIN_ITEM_QUANTITY || quantity > MAX_ITEM_QUANTITY ) {
-            throw new IllegalArgumentException( "Invalid quantity entered for this order item!! Quantity must be greater than 1 and at most 50 items" );
+            throw new IllegalArgumentException( "Invalid quantity entered!! Quantity must be between " + MIN_ITEM_QUANTITY + " and " + MAX_ITEM_QUANTITY );
         }
         this.product = product;
         this.quantity = quantity;
@@ -29,7 +29,7 @@ public class OrderItem {
 
     public void increaseQuantity(int extra) {
         if ( extra < MIN_ITEM_QUANTITY ) {
-            throw new IllegalArgumentException( "Invalid extra quantity entered!! Extra quantity must be greater than 1 item" );
+            throw new IllegalArgumentException( "Invalid quantity entered!! Extra quantity must be at least " + MIN_ITEM_QUANTITY );
         }
 
         if ( ( this.quantity + extra ) > MAX_ITEM_QUANTITY ) {

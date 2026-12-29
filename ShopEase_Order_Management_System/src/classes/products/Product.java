@@ -14,15 +14,18 @@ public abstract class Product {
         if ( CommonArgsChecks.isInvalidStringArg(name) ) {
             throw new IllegalArgumentException( "Invalid name entered!! Name must not be blank nor null" );
         }
+        if ( basePrice <= 0 ) {
+            throw new IllegalArgumentException( "Invalid base price entered!! Base price must be greater than 0" );
+        }
 
         this.id = id.trim();
         this.name = name.trim();
-        setBasePrice(basePrice);
+        this.basePrice = basePrice;
     }
 
     protected void checkValidQuantity(int quantity) {
         if ( quantity < 1 ) {
-            throw new IllegalArgumentException( "Invalid quantity entered!! Quantity must be greater than 1" );
+            throw new IllegalArgumentException( "Invalid quantity entered!! Quantity must be at least 1" );
         }
     }
 
@@ -32,13 +35,6 @@ public abstract class Product {
 
     public double getBasePrice() {
         return basePrice;
-    }
-
-    public void setBasePrice(double basePrice) {
-        if ( basePrice <= 0 ) {
-            throw new IllegalArgumentException( "Invalid base price entered!! Base price must be greater than 0" );
-        }
-        this.basePrice = basePrice;
     }
 
     public String getName() {

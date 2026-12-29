@@ -7,7 +7,7 @@ import classes.products.Product;
 import classes.products.RegularProduct;
 import classes.utils.CommonArgsChecks;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +20,7 @@ public class Store {
     private int nextOrderNumber;
 
     public Store() {
-        this.catalog = new HashMap<>();
+        this.catalog = new LinkedHashMap<>();
         this.catalog.put( "P1", new RegularProduct("P1", "Wireless Mouse", 350.0) );
         this.catalog.put( "P2", new BulkProduct("P2", "USB-C Cable", 120.0, 5, 10) );
         this.catalog.put( "P3", new FragileProduct("P3", "Glass Vase", 480.0, 30.0) );
@@ -28,7 +28,7 @@ public class Store {
         this.catalog.put( "P5", new RegularProduct("P5", "Desk Lamp", 900.0) );
         this.catalog.put( "P6", new FragileProduct("P6", "Ceramic Mug Set", 260.0, 20.0) );
 
-        this.orders = new HashMap<>();
+        this.orders = new LinkedHashMap<>();
 
         this.nextOrderNumber = INITIAL_ORDER_NUMBER;
     }

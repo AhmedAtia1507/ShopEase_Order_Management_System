@@ -1,0 +1,945 @@
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 1
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: Sara Ahmed
+Order ORD-1001 created for Sara Ahmed. Status: PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1001
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P1
+Please enter the quantity you wish to add: 2
+Added 2 x Wireless Mouse to ORD-1001. Now: quantity 2, line total 700.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ord-1001
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: p2
+Please enter the quantity you wish to add: 5
+Added 5 x USB-C Cable to ORD-1001. Now: quantity 5, line total 540.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1001
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P3
+Please enter the quantity you wish to add: 1
+Added 1 x Glass Vase to ORD-1001. Now: quantity 1, line total 510.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 5
+Please enter the order ID: ORD-1001
+--------------------------------------------------
+Order: ORD-1001        Customer: Sara Ahmed
+Status: PENDING (Waiting for payment)
+--------------------------------------------------
+# Product                   Qty   Line Total  
+1 Wireless Mouse              2       700.00
+2 USB-C Cable                 5       540.00
+3 Glass Vase                  1       510.00
+--------------------------------------------------
+Order Total: 1750.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1001
+Found order total = 1750.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 2
+Please enter the card holder name: Sara Ahmed
+Please enter the card number: 4111111111114242
+Please enter the card's available limit: 10000
+Payment Successful with Card ending 4242
+Order total: 1750.00 | Fee: 35.00 | Amount charged: 1785.00
+Order ORD-1001 is now PAID
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1001
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P5
+Please enter the quantity you wish to add: 1
+Error: Items can only be changed while the order is PENDING. Current status: PAID
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 7
+Please enter the order ID: ORD-1001
+Order ORD-1001 is now SHIPPED
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 9
+Please enter the order ID: ORD-1001
+Error: Changing the order ORD-1001 state from SHIPPED to CANCELLED is not allowed
+Order ORD-1001 cannot be cancelled
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 8
+Please enter the order ID: ORD-1001
+Order ORD-1001 is now DELIVERED
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 5
+Please enter the order ID: ORD-1001
+--------------------------------------------------
+Order: ORD-1001        Customer: Sara Ahmed
+Status: DELIVERED (Delivered to the customer)
+--------------------------------------------------
+# Product                   Qty   Line Total  
+1 Wireless Mouse              2       700.00
+2 USB-C Cable                 5       540.00
+3 Glass Vase                  1       510.00
+--------------------------------------------------
+Order Total: 1750.00
+Paid with: Card ending 4242
+Fee: 35.00 | Amount charged: 1785.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: Omar Khaled
+Order ORD-1002 created for Omar Khaled. Status: PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1002
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P4
+Please enter the quantity you wish to add: 12
+Added 12 x Notebook A5 to ORD-1002. Now: quantity 12, line total 459.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1002
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P6
+Please enter the quantity you wish to add: 2
+Added 2 x Ceramic Mug Set to ORD-1002. Now: quantity 2, line total 560.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1002
+Found order total = 1019.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 3
+Please enter the customer's phone number: 01012345678
+Please enter the wallet's balance: 800
+Payment declined by Wallet 01012345678. Order ORD-1002 is still PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1002
+Found order total = 1019.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 1
+Payment Successful with Cash on Delivery
+Order total: 1019.00 | Fee: 25.00 | Amount charged: 1044.00
+Order ORD-1002 is now PAID
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 9
+Please enter the order ID: ORD-1002
+Order ORD-1002 is cancelled successfully
+Refund: 1019.00 (the payment fee of 25.00 is not refunded)
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 7
+Please enter the order ID: ORD-1002
+Error: Changing the order ORD-1002 state from CANCELLED to SHIPPED is not allowed
+Order ORD-1002 is still CANCELLED
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: abc
+Error: Please enter a valid number
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 15
+Error: Invalid option. Please choose a number from the menu
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: 
+Error: Invalid Customer name entered!! Customer name must not be null nor blank
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: Mona Hassan
+Order ORD-1003 created for Mona Hassan. Status: PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1003
+Found order total = 0.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 1
+Error: Cannot pay for an empty order
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P5
+Please enter the quantity you wish to add: 0
+Error: Invalid quantity entered!! Quantity must be between 1 and 50
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P9
+Error: Product not found: P9
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-2000
+Error: Order not found: ORD-2000
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P2
+Please enter the quantity you wish to add: 3
+Added 3 x USB-C Cable to ORD-1003. Now: quantity 3, line total 360.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P2
+Please enter the quantity you wish to add: 2
+Added 2 x USB-C Cable to ORD-1003. Now: quantity 5, line total 540.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P5
+Please enter the quantity you wish to add: 6
+Added 6 x Desk Lamp to ORD-1003. Now: quantity 6, line total 5400.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1003
+Found order total = 5940.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 1
+Payment declined by Cash on Delivery. Order ORD-1003 is still PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1003
+Found order total = 5940.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 2
+Please enter the card holder name: Mona Hassan
+Please enter the card number: 1234
+Please enter the card's available limit: 8000
+Error: Invalid Card Number Length Entered!! Must be equal to 16
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 7
+Please enter the order ID: ORD-1003
+Error: Changing the order ORD-1003 state from PENDING to SHIPPED is not allowed
+Order ORD-1003 is still PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 4
+Please enter the order ID: ORD-1003
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P5
+Removed P5 from ORD-1003. New total: 540.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 10
+--- All Orders ---
+Order ID     Customer                    Lines        Total     Status      
+ORD-1001     Sara Ahmed                      3      1750.00     DELIVERED   
+ORD-1002     Omar Khaled                     2      1019.00     CANCELLED   
+ORD-1003     Mona Hassan                     1       540.00     PENDING     
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: Youssef Ali
+Order ORD-1004 created for Youssef Ali. Status: PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 3
+Please enter the order ID: ORD-1004
+--- Product Catalog ---
+ID       Name                        Price    Pricing             
+P1       Wireless Mouse             350.00    Standard price      
+P2       USB-C Cable                120.00    10.00% off when buying 5 or more
+P3       Glass Vase                 480.00    + 30.00 packaging fee per unit
+P4       Notebook A5                 45.00    15.00% off when buying 10 or more
+P5       Desk Lamp                  900.00    Standard price      
+P6       Ceramic Mug Set            260.00    + 20.00 packaging fee per unit
+Please enter the product ID: P6
+Please enter the quantity you wish to add: 1
+Added 1 x Ceramic Mug Set to ORD-1004. Now: quantity 1, line total 280.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 6
+Please enter the order ID: ORD-1004
+Found order total = 280.00
+Please select the payment method:
+  1. Cash on Delivery
+  2. Card
+  3. Wallet
+Please enter your choice: 3
+Please enter the customer's phone number: 01112345678
+Please enter the wallet's balance: 500
+Payment Successful with Wallet 01112345678
+Order total: 280.00 | Fee: 0.00 | Amount charged: 280.00
+Order ORD-1004 is now PAID
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 5
+Please enter the order ID: ORD-1004
+--------------------------------------------------
+Order: ORD-1004        Customer: Youssef Ali
+Status: PAID (Paid, waiting to be shipped)
+--------------------------------------------------
+# Product                   Qty   Line Total  
+1 Ceramic Mug Set             1       280.00
+--------------------------------------------------
+Order Total: 280.00
+Paid with: Wallet 01112345678
+Fee: 0.00 | Amount charged: 280.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 2
+Please enter the customer name: Laila Samir
+Order ORD-1005 created for Laila Samir. Status: PENDING
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 9
+Please enter the order ID: ORD-1005
+Order ORD-1005 is cancelled successfully
+No refund is needed
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 5
+Please enter the order ID: ORD-1002
+--------------------------------------------------
+Order: ORD-1002        Customer: Omar Khaled
+Status: CANCELLED (Cancelled)
+--------------------------------------------------
+# Product                   Qty   Line Total  
+1 Notebook A5                12       459.00
+2 Ceramic Mug Set             2       560.00
+--------------------------------------------------
+Order Total: 1019.00
+Paid with: Cash on Delivery
+Fee: 25.00 | Amount charged: 1044.00
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 10
+--- All Orders ---
+Order ID     Customer                    Lines        Total     Status      
+ORD-1001     Sara Ahmed                      3      1750.00     DELIVERED   
+ORD-1002     Omar Khaled                     2      1019.00     CANCELLED   
+ORD-1003     Mona Hassan                     1       540.00     PENDING     
+ORD-1004     Youssef Ali                     1       280.00     PAID        
+ORD-1005     Laila Samir                     0         0.00     CANCELLED   
+===== ShopEase Order Manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. Pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10. View all orders
+0. Exit
+==================================
+Please enter your choice: 0
+Thank you for using our program!!!

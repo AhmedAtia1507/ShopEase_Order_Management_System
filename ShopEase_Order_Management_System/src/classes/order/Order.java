@@ -6,7 +6,7 @@ import classes.products.Product;
 import classes.utils.CommonArgsChecks;
 import enums.OrderStatus;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,7 +38,12 @@ public class Order {
 
         this.orderId = orderId.trim();
         this.customerName = customerName.trim();
-        items = new HashMap<>();
+        
+        // At first, I used the normal HashMap class and it was working fine
+        // But the order of the items was not guaranteed to be the same and that appeared in getItems() method return
+        // I searched for a solution and i found that the LinkedHashMap is the same as the HashMap but keeps track of the order by adding two parameters to the node:
+        // previous and next ---> linking them in order
+        items = new LinkedHashMap<>();
         status = OrderStatus.PENDING;
         paymentMethodName = "";
         paymentFee = 0.0;

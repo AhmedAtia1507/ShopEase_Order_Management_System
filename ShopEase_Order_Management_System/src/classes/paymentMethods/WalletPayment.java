@@ -57,13 +57,10 @@ public class WalletPayment implements PaymentMethod {
     @Override
     public boolean pay(double amount) {
         if ( amount <= 0.0 ) {
-            throw new IllegalArgumentException( "Amount to be paid must be a positive non-zero value. Input amount = " + amount );
+            throw new IllegalArgumentException( "Amount to be paid must be a positive non-zero value. Input amount = " + String.format("%.2f", amount) );
         }
         if ( amount > this.balance ) {
-            throw new IllegalArgumentException(
-                    "Amount to be paid exceeded the balance of this wallet. Input amount = "
-                            + amount + ". Balance = " + this.balance
-            );
+            return false;
         }
         this.balance -= amount;
         return true;

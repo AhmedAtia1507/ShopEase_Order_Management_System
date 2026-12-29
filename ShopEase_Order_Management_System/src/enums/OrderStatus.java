@@ -2,8 +2,8 @@ package enums;
 
 // Enum to represent current order status
 public enum OrderStatus {
-    DELIVERED( "Cancelled" ),
-    CANCELLED( "Delivered to the customer" ),
+    DELIVERED( "Delivered to the customer" ),
+    CANCELLED( "Cancelled" ),
     SHIPPED( "On the way to the customer" ),
     PAID( "Paid, waiting to be shipped" ),
     PENDING("Waiting for payment" );

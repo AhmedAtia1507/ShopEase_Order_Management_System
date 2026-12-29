@@ -55,13 +55,10 @@ public class CardPayment implements PaymentMethod {
     @Override
     public boolean pay(double amount) {
         if ( amount <= 0.0 ) {
-            throw new IllegalArgumentException( "Amount to be paid must be a positive non-zero value. Input amount = " + amount );
+            throw new IllegalArgumentException( "Amount to be paid must be a positive non-zero value. Input amount = " + String.format("%.2f", amount) );
         }
         if ( amount > this.availableLimit ) {
-            throw new IllegalArgumentException(
-                    "Amount to be paid exceeded the max limit of this card. Input amount = "
-                            + amount + ". Max Limit = " + this.availableLimit
-            );
+            return false;
         }
         this.availableLimit -= amount;
         return true;

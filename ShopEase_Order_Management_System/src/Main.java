@@ -183,11 +183,11 @@ public class Main {
             System.out.println( "(no items yet)" );
         }
         System.out.println( String.valueOf('-').repeat(50) );
-        System.out.println( "Order Total: " + currentOrder.calculateTotal() );
+        System.out.println( "Order Total: " + String.format("%.2f", currentOrder.calculateTotal()) );
 
         if ( !currentOrder.getPaymentMethodName().isBlank() ) {
             System.out.println("Paid with: " + currentOrder.getPaymentMethodName() );
-            System.out.println( "Fee: " + currentOrder.getPaymentFee() + " | Amount charged: " + currentOrder.getAmountPaid() );
+            System.out.println( "Fee: " + String.format("%.2f", currentOrder.getPaymentFee()) + " | Amount charged: " + String.format("%.2f", currentOrder.getAmountPaid()) );
         }
     }
     public static void payForOrder (
@@ -266,7 +266,7 @@ public class Main {
                     paymentMethod = new WalletPayment(phoneNumber, balance);
                 }
                 default -> {
-                    System.out.println("Invalid option. Please choose a number from the menu");
+                    System.out.println("Error: Invalid option. Please choose a number from the menu");
                     return;
                 }
             }
@@ -280,18 +280,20 @@ public class Main {
             if ( currentOrder.pay(paymentMethod) ) {
                 System.out.println( "Payment Successful with " + currentOrder.getPaymentMethodName() );
                 System.out.print( "Order total: " + String.format("%.2f", currentOrder.calculateTotal()) + " | " );
-                System.out.print( "Fee: " + currentOrder.getPaymentFee() + " | " );
-                System.out.print( "Amount charged: " + currentOrder.getAmountPaid() );
+                System.out.print( "Fee: " + String.format( "%.2f", currentOrder.getPaymentFee() ) + " | " );
+                System.out.print( "Amount charged: " + String.format( "%.2f", currentOrder.getAmountPaid() ) );
                 System.out.println();
 
                 System.out.println( "Order " + currentOrder.getOrderId() + " is now " + currentOrder.getStatus() );
             }
+            else {
+                System.out.print( "Payment declined by " + paymentMethod.getName() );
+                System.out.print(". Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
+                System.out.println();
+            }
         }
         catch ( IllegalArgumentException | IllegalStateException error ) {
             System.out.println( "Error: " + error.getMessage() );
-            System.out.print( "Payment declined by " + paymentMethod.getName() );
-            System.out.print(". Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
-            System.out.println();
         }
     }
     public static void shipOrder(
@@ -343,7 +345,11 @@ public class Main {
             double refundedAmount = currentOrder.cancel();
             System.out.println( "Order " + currentOrder.getOrderId() + " is cancelled successfully" );
             if ( refundedAmount > 0.0 ) {
-                System.out.println( String.format("%.2f", refundedAmount) + " has been refunded to the customer's account" );
+                System.out.print( "Refund: " + String.format("%.2f", refundedAmount) );
+                System.out.println( " (the payment fee of " + String.format("%.2f", currentOrder.getPaymentFee()) + " is not refunded)" );
+            }
+            else {
+                System.out.println( "No refund is needed" );
             }
         }
         catch (IllegalStateException error) {
@@ -416,7 +422,7 @@ public class Main {
                     case 8 -> markOrderAsDelivered(inputScanner, store);
                     case 9 -> cancelOrder(inputScanner, store);
                     case 10 -> viewAllOrders(store);
-                    default -> System.out.println("Invalid option. Please choose a number from the menu");
+                    default -> System.out.println("Error: Invalid option. Please choose a number from the menu");
                 }
             }
             catch ( NumberFormatException e ) {

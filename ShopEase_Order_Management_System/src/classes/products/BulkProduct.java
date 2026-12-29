@@ -12,30 +12,22 @@ public class BulkProduct extends Product {
 
     public BulkProduct(String id, String name, double basePrice, int bulkThreshold, double discountPercent) {
         super(id, name, basePrice);
-        this.setBulkThreshold(bulkThreshold);
-        this.setDiscountPercent(discountPercent);
+        if ( bulkThreshold < MAX_BULK_THRESHOLD ) {
+            throw new IllegalArgumentException( "Invalid Bulk Threshold entered for this product!! Bulk threshold must be at least 2" );
+        }
+        if ( discountPercent <= 0.0 || discountPercent > MAX_BULK_DISCOUNT_PERCENT ) {
+            throw new IllegalArgumentException( "Invalid discount percentage entered for this product!! Discount percentage must be greater than 0% and at most 50%" );
+        }
+        this.bulkThreshold = bulkThreshold;
+        this.discountPercent = discountPercent;
     }
 
     public int getBulkThreshold() {
         return bulkThreshold;
     }
 
-    public void setBulkThreshold(int bulkThreshold) {
-        if ( bulkThreshold < MAX_BULK_THRESHOLD ) {
-            throw new IllegalArgumentException( "Invalid Bulk Threshold entered for this product!! Bulk threshold must be at least 2" );
-        }
-        this.bulkThreshold = bulkThreshold;
-    }
-
     public double getDiscountPercent() {
         return discountPercent;
-    }
-
-    public void setDiscountPercent(double discountPercent) {
-        if ( discountPercent <= 0 || discountPercent > MAX_BULK_DISCOUNT_PERCENT ) {
-            throw new IllegalArgumentException( "Invalid discount percentage entered for this product!! Discount percentage must be greater than 0% and at most 50%" );
-        }
-        this.discountPercent = discountPercent;
     }
 
     @Override

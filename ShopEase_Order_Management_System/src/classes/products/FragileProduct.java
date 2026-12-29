@@ -7,18 +7,14 @@ public class FragileProduct extends Product {
 
     public FragileProduct(String id, String name, double basePrice, double packagingFee) {
         super(id, name, basePrice);
-        this.setPackagingFee(packagingFee);
+        if ( packagingFee < 0 ) {
+            throw new IllegalArgumentException( "Invalid Packaging fee entered for this product!! Packaging fee must be 0 or more" );
+        }
+        this.packagingFee = packagingFee;
     }
 
     public double getPackagingFee() {
         return packagingFee;
-    }
-
-    public void setPackagingFee(double packagingFee) {
-        if ( packagingFee < 0 ) {
-            throw new IllegalArgumentException( "Invalid Packaging fee entered for this product!! Packaging fee must be greater than 0" );
-        }
-        this.packagingFee = packagingFee;
     }
 
     @Override
