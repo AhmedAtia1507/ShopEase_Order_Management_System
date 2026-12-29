@@ -17,7 +17,7 @@ java -cp bin Main
 ```
 
 - `-d bin` creates a directory to add all the generated `.class` files in it (otherwise the files will be generated in the same directory as the `.java` file)
-- `sourcepath src` tells the java compiler that all the source files needed for compiling Main.java are in `src` directory
+- `-sourcepath src` tells the java compiler that all the source files needed for compiling Main.java are in `src` directory
 - `-cp bin` points the JVM to the `.class` files' location
 
 ## Project structure
@@ -39,6 +39,11 @@ All source files are in `ShopEase_Order_Management_System/src`:
 
 `sample-run.txt` contains the output of one full session, including a successful payment with each payment method, declined payments, a cancellation with a refund and several error messages.
 
-## Known issues
+## Design notes
 
-- The menu expects interactive input. If the input is closed without choosing `0` (for example with Ctrl+Z or when piping a file that does not end with `0`), the program keeps printing the menu until it is stopped with Ctrl+C.
+- I first used `HashMap` so that finding products and orders by ID takes O(1) time on average.
+- However, `HashMap` does not guarantee insertion order, because entries are placed according to their hash. This affected `getCatalog()`, `getAllOrders()` and `getItems()`.
+- After some search, I switched to `LinkedHashMap`, which has the same average lookup time but also keeps insertion order. Besides the usual `hash`, `key`, `value` and `next`, each entry has two extra references:
+    - `before`: the entry added before this one
+    - `after`: the entry added after this one
+- This uses more memory, but fixes the order issue.

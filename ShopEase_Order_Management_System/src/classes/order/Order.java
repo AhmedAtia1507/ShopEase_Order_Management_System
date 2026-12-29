@@ -41,8 +41,8 @@ public class Order {
         
         // At first, I used the normal HashMap class and it was working fine
         // But the order of the items was not guaranteed to be the same and that appeared in getItems() method return
-        // I searched for a solution and i found that the LinkedHashMap is the same as the HashMap but keeps track of the order by adding two parameters to the node:
-        // previous and next ---> linking them in order
+        // I searched for a solution and i found that the LinkedHashMap is the same as the HashMap but keeps track of the order by adding two references to the node:
+        // before and after ---> linking them in order
         items = new LinkedHashMap<>();
         status = OrderStatus.PENDING;
         paymentMethodName = "";
