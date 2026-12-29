@@ -14,7 +14,17 @@ public class CashOnDelivery implements PaymentMethod {
 
     @Override
     public boolean pay(double amount) {
-        return ( amount > 0.0 ) && ( amount <= CASH_ON_DELIVERY_MAX_AMOUNT );
+        if ( amount <= 0.0 ) {
+            throw new IllegalArgumentException( "Amount to be paid must be a positive non-zero value. Input amount = " + amount );
+        }
+        if ( amount > CASH_ON_DELIVERY_MAX_AMOUNT ) {
+            throw new IllegalArgumentException(
+                    "Amount to be paid exceeded the max amount allowed to paid with cash. Input amount = "
+                    + amount + ". Max Limit = " + CASH_ON_DELIVERY_MAX_AMOUNT
+            );
+        }
+
+        return true;
     }
 
     @Override

@@ -75,7 +75,7 @@ public class Order {
 
     private void isAllowedStateChange(OrderStatus status) {
         if ( !this.status.canMoveTo(status) ) {
-            throw new IllegalStateException(  "Sorry! Changing the order " + this.orderId + " state from " + this.status + " to " + status + " is not allowed" );
+            throw new IllegalStateException(  "Changing the order " + this.orderId + " state from " + this.status + " to " + status + " is not allowed" );
         }
     }
 

@@ -7,6 +7,7 @@ import classes.paymentMethods.WalletPayment;
 import classes.products.Product;
 import classes.store.Store;
 import classes.utils.UserInputHelpers;
+import enums.OrderStatus;
 
 import java.util.List;
 import java.util.Scanner;
@@ -48,7 +49,7 @@ public class Main {
             Store store
     ) {
         System.out.print( "Please enter the order ID: " );
-        String orderId = inputScanner.nextLine();
+        String orderId = inputScanner.nextLine().trim();
         Order order;
 
         try {
@@ -66,7 +67,7 @@ public class Main {
     ) {
         viewAllProducts(store);
         System.out.print( "Please enter the product ID: " );
-        String productId = inputScanner.nextLine();
+        String productId = inputScanner.nextLine().trim();
         Product product;
         try {
             product = store.findProduct(productId);
@@ -114,7 +115,7 @@ public class Main {
             return;
         }
 
-        System.out.print( "Added " + orderQuantity + "x " + createdItem.getProduct().getName());
+        System.out.print( "Added " + orderQuantity + " x " + createdItem.getProduct().getName());
         System.out.print( " to " + currentOrder.getOrderId() + ". Now: quantity " + createdItem.getQuantity() );
         System.out.print( ", line total " + String.format("%.2f", createdItem.getTotal()) );
         System.out.println();
@@ -183,6 +184,11 @@ public class Main {
         }
         System.out.println( String.valueOf('-').repeat(50) );
         System.out.println( "Order Total: " + currentOrder.calculateTotal() );
+
+        if ( !currentOrder.getPaymentMethodName().isBlank() ) {
+            System.out.println("Paid with: " + currentOrder.getPaymentMethodName() );
+            System.out.println( "Fee: " + currentOrder.getPaymentFee() + " | Amount charged: " + currentOrder.getAmountPaid() );
+        }
     }
     public static void payForOrder (
             Scanner inputScanner,
@@ -192,6 +198,7 @@ public class Main {
         if ( currentOrder == null ) {
             return;
         }
+        System.out.println( "Found order total = " + String.format("%.2f", currentOrder.calculateTotal() ) );
 
         System.out.println( "Please select the payment method:" );
         System.out.println( "  1. Cash on Delivery" );
@@ -204,7 +211,7 @@ public class Main {
             userChoice = UserInputHelpers.getIntegerValueFromUser(inputScanner);
         }
         catch ( NumberFormatException e ) {
-            System.out.println( " Error: Please enter a valid number" );
+            System.out.println( "Error: Please enter a valid number" );
             return;
         }
         catch (Exception e) {
@@ -240,7 +247,7 @@ public class Main {
                 }
                 case 3 -> {
                     System.out.print( "Please enter the customer's phone number: " );
-                    String phoneNumber = inputScanner.nextLine();
+                    String phoneNumber = inputScanner.nextLine().trim();
 
                     System.out.print( "Please enter the wallet's balance: ");
                     double balance;
@@ -279,14 +286,95 @@ public class Main {
 
                 System.out.println( "Order " + currentOrder.getOrderId() + " is now " + currentOrder.getStatus() );
             }
-            else {
-                System.out.print( "Payment declined by " + currentOrder.getPaymentMethodName() );
-                System.out.print(". Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
-            }
         }
         catch ( IllegalArgumentException | IllegalStateException error ) {
             System.out.println( "Error: " + error.getMessage() );
+            System.out.print( "Payment declined by " + paymentMethod.getName() );
+            System.out.print(". Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
+            System.out.println();
+        }
+    }
+    public static void shipOrder(
+            Scanner inputScanner,
+            Store store
+    ) {
+        Order currentOrder = getOrderFromUser(inputScanner, store);
+        if ( currentOrder == null ) {
             return;
+        }
+
+        try {
+            currentOrder.ship();
+            System.out.println( "Order " + currentOrder.getOrderId() + " is now " + currentOrder.getStatus() );
+        }
+        catch (IllegalStateException error) {
+            System.out.println( "Error: " + error.getMessage() );
+            System.out.println( "Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
+        }
+    }
+    public static void markOrderAsDelivered(
+            Scanner inputScanner,
+            Store store
+    ) {
+        Order currentOrder = getOrderFromUser(inputScanner, store);
+        if ( currentOrder == null ) {
+            return;
+        }
+
+        try {
+            currentOrder.deliver();
+            System.out.println( "Order " + currentOrder.getOrderId() + " is now " + currentOrder.getStatus() );
+        }
+        catch (IllegalStateException error) {
+            System.out.println( "Error: " + error.getMessage() );
+            System.out.println( "Order " + currentOrder.getOrderId() + " is still " + currentOrder.getStatus() );
+        }
+    }
+    public static void cancelOrder(
+            Scanner inputScanner,
+            Store store
+    ) {
+        Order currentOrder = getOrderFromUser(inputScanner, store);
+        if ( currentOrder == null ) {
+            return;
+        }
+
+        try {
+            double refundedAmount = currentOrder.cancel();
+            System.out.println( "Order " + currentOrder.getOrderId() + " is cancelled successfully" );
+            if ( refundedAmount > 0.0 ) {
+                System.out.println( String.format("%.2f", refundedAmount) + " has been refunded to the customer's account" );
+            }
+        }
+        catch (IllegalStateException error) {
+            System.out.println( "Error: " + error.getMessage() );
+            System.out.println( "Order " + currentOrder.getOrderId() + " cannot be cancelled" );
+        }
+    }
+    public static void viewAllOrders(
+            Store store
+    ) {
+        List<Order> orders = store.getAllOrders();
+        if ( orders.isEmpty() ) {
+            System.out.println( "No orders yet in our system" );
+            return;
+        }
+
+        System.out.println( "--- All Orders ---" );
+        System.out.printf(
+                "%-12s %-20s %12s %12s     %-12s%n",
+                "Order ID", "Customer", "Lines", "Total", "Status"
+        );
+
+        for (Order order : orders) {
+            System.out.printf(
+                    "%-12s %-20s %12d %12.2f     %-12s%n",
+                    order.getOrderId(),
+                    order.getCustomerName(),
+                    order.getItems().size(),
+                    order.calculateTotal(),
+                    order.getStatus()
+            );
         }
     }
     public static void main (String[] args) {
@@ -323,12 +411,16 @@ public class Main {
                     case 3 -> addProductToOrder(inputScanner, store);
                     case 4 -> removeProductFromOrder(inputScanner, store);
                     case 5 -> viewOrderDetails(inputScanner, store);
-//                    case 6 -> returnItem(inputScanner, library);
+                    case 6 -> payForOrder(inputScanner, store);
+                    case 7 -> shipOrder(inputScanner, store);
+                    case 8 -> markOrderAsDelivered(inputScanner, store);
+                    case 9 -> cancelOrder(inputScanner, store);
+                    case 10 -> viewAllOrders(store);
                     default -> System.out.println("Invalid option. Please choose a number from the menu");
                 }
             }
             catch ( NumberFormatException e ) {
-                System.out.println( " Error: Please enter a valid number" );
+                System.out.println( "Error: Please enter a valid number" );
             }
             catch (Exception e) {
                 System.out.println( "Error: Unexpected Error occurred!!" );
